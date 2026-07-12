@@ -1,0 +1,25 @@
+keyword,language,country,metric_type,value,trend_5yr,source,tag
+hemp clothing,en,worldwide,relative_interest,latest=30;5yr_avg_first=21.17;5yr_avg_last=39.81 (index 0-100),rising (+88% first-yr avg vs last-yr avg),google_trends_pytrends_2026-07-12,HARD-REL
+hanf kleidung,de,de,relative_interest,latest=0;5yr_avg_first=3.46;5yr_avg_last=0.75 (index 0-100),falling (-78% first-yr avg vs last-yr avg),google_trends_pytrends_2026-07-12,HARD-REL
+vêtements en chanvre,fr,fr,relative_interest,latest=0;5yr_avg_first=1.92;5yr_avg_last=0.0 (index 0-100),falling (-100% first-yr avg vs last-yr avg),google_trends_pytrends_2026-07-12,HARD-REL
+polyester free clothing,en,worldwide,relative_interest,no data (empty series - below Trends measurement threshold),no data,google_trends_pytrends_2026-07-12,HARD-REL
+plastic free clothing,en,worldwide,relative_interest,no data (empty series - below Trends measurement threshold),no data,google_trends_pytrends_2026-07-12,HARD-REL
+microplastics clothing,en,worldwide,relative_interest,no data (empty series - below Trends measurement threshold),no data,google_trends_pytrends_2026-07-12,HARD-REL
+hemp clothing,en,gb,relative_interest,latest=65;5yr_avg_first=9.71;5yr_avg_last=7.87 (index 0-100),falling (-19% first-yr avg vs last-yr avg),google_trends_pytrends_2026-07-12,HARD-REL
+hemp clothing,en,de,relative_interest,latest=86;5yr_avg_first=1.92;5yr_avg_last=1.96 (index 0-100),flat (+2% first-yr avg vs last-yr avg),google_trends_pytrends_2026-07-12,HARD-REL
+hemp clothing,en,fr,relative_interest,latest=0;5yr_avg_first=0.0;5yr_avg_last=2.02 (index 0-100),rising from zero base (sparse data),google_trends_pytrends_2026-07-12,HARD-REL
+hemp clothing,en,nl,relative_interest,no data (empty series - below Trends measurement threshold),no data,google_trends_pytrends_2026-07-12,HARD-REL
+hemp clothing,en,pl,relative_interest,latest=0;5yr_avg_first=0.0;5yr_avg_last=0.0 (index 0-100),"no measurable interest (all-zero 5yr series, below Trends threshold)",google_trends_pytrends_2026-07-12,HARD-REL
+hemp clothing,en,se,relative_interest,latest=0;5yr_avg_first=0.0;5yr_avg_last=0.0 (index 0-100),"no measurable interest (all-zero 5yr series, below Trends threshold)",google_trends_pytrends_2026-07-12,HARD-REL
+hemp clothing,en,dk,relative_interest,latest=0;5yr_avg_first=0.0;5yr_avg_last=0.0 (index 0-100),"no measurable interest (all-zero 5yr series, below Trends threshold)",google_trends_pytrends_2026-07-12,HARD-REL
+hemp clothing,en,fi,relative_interest,latest=0;5yr_avg_first=0.0;5yr_avg_last=0.0 (index 0-100),"no measurable interest (all-zero 5yr series, below Trends threshold)",google_trends_pytrends_2026-07-12,HARD-REL
+hemp clothing,en,lt,relative_interest,no data (empty series - below Trends measurement threshold),no data,google_trends_pytrends_2026-07-12,HARD-REL
+hemp clothing,en,all (interest-by-region),relative_interest,"no data (query returned sub-national LT regions, all zero — geo-localisation bug, unusable)",no data,google_trends_pytrends_2026-07-12 (interest_by_region unusable),HARD-REL
+polyester free clothing,en,all (interest-by-region),relative_interest,"no data (query returned sub-national LT regions, all zero — geo-localisation bug, unusable)",no data,google_trends_pytrends_2026-07-12 (interest_by_region unusable),HARD-REL
+plastic free clothing,en,all (interest-by-region),relative_interest,"no data (query returned sub-national LT regions, all zero — geo-localisation bug, unusable)",no data,google_trends_pytrends_2026-07-12 (interest_by_region unusable),HARD-REL
+microplastics clothing,en,all (interest-by-region),relative_interest,"no data (query returned sub-national LT regions, all zero — geo-localisation bug, unusable)",no data,google_trends_pytrends_2026-07-12 (interest_by_region unusable),HARD-REL
+"sustainable clothing brands (PROXY - adjacent term, not a brief keyword)",en,unspecified (US-weighted),est_monthly_volume,16730,no data,Link-Assistant 'Top Fashion Keywords in 2025' link-assistant.com/news/fashion-keywords.html (2025),EST
+"microplastics (PROXY - broad term, NOT 'microplastics clothing')",en,unspecified (US-weighted),est_monthly_volume,738000,rising (+93% YoY per source),Glimpse trend page meetglimpse.com/trend/microplastics/ (as of 2025-03),EST
+hemp clothing (exact term),en,any,est_monthly_volume,no data,no data,no published per-keyword volume found in any credible secondary source (WebSearch sweep 2026-07-12),EST
+hanf kleidung (exact term),de,de,est_monthly_volume,no data,no data,no published Suchvolumen figure found (WebSearch sweep 2026-07-12),EST
+polyester free clothing / plastic free clothing (exact terms),en,any,est_monthly_volume,no data,no data,no published volume figure found (WebSearch sweep 2026-07-12),EST

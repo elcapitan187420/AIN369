@@ -1,0 +1,40 @@
+label,value,tag,formula_or_source
+retail_price_eur,90,[ASM],mid of user's €70-110 entry-premium band
+cogs_eur,16,[HARD],from Rokas — 100% organic hemp pants
+vat_rate,0.21,[ASM],LT/EU standard rate 21%
+net_revenue_per_unit,74.38,[ASM],price/1.21
+packaging_eur,1.5,[ASM],mailer+tissue+tag
+payment_fee_eur,2.91,[ASM],2.9%*price+0.30
+shipping_cost_eur,6,[ASM],EU parcel avg
+shipping_charged_eur,4,[ASM],customer pays
+net_shipping_eur,2.0,[ASM],cost-charged
+return_rate,0.15,[ASM],apparel DTC typical 10-20%
+returns_cost_per_kept_unit,2.63,[ASM],rr/(1-rr)*(ship_out+return_label+lost_payment_fee)
+affiliate_share_of_sales,0.5,[ASM],half of sales via influencer links
+affiliate_commission_rate,0.18,[ASM],18% of gross on affiliate sales
+commission_blended_eur,8.1,[ASM],0.18*price*0.50
+fixed_monthly_costs_eur,300,[ASM],Shopify+tools+accounting
+pre_cac_contribution_eur,41.24,[ASM],net_rev-cogs-pack-pay-net_ship-returns-commission
+units_per_month_for_3k_revenue,33.3,[ASM],3000/price
+contribution_per_unit_pessimistic,16.24,[ASM],pre_cac_contribution - 0.5*CAC(50)
+months_to_3k_revenue_pessimistic,7,[ASM],"ramp: 10 units m1, +25%/mo, cap 300"
+months_to_payback_10k_pessimistic,15,[ASM],cumulative contribution - fixed vs €10000
+months_to_3k_revenue_pessimistic,7,[ASM],"ramp: 10 units m1, +25%/mo, cap 300"
+months_to_payback_30k_pessimistic,19,[ASM],cumulative contribution - fixed vs €30000
+contribution_per_unit_base,26.24,[ASM],pre_cac_contribution - 0.5*CAC(30)
+months_to_3k_revenue_base,7,[ASM],"ramp: 10 units m1, +25%/mo, cap 300"
+months_to_payback_10k_base,12,[ASM],cumulative contribution - fixed vs €10000
+months_to_3k_revenue_base,7,[ASM],"ramp: 10 units m1, +25%/mo, cap 300"
+months_to_payback_30k_base,16,[ASM],cumulative contribution - fixed vs €30000
+contribution_per_unit_optimistic,33.74,[ASM],pre_cac_contribution - 0.5*CAC(15)
+months_to_3k_revenue_optimistic,7,[ASM],"ramp: 10 units m1, +25%/mo, cap 300"
+months_to_payback_10k_optimistic,11,[ASM],cumulative contribution - fixed vs €10000
+months_to_3k_revenue_optimistic,7,[ASM],"ramp: 10 units m1, +25%/mo, cap 300"
+months_to_payback_30k_optimistic,15,[ASM],cumulative contribution - fixed vs €30000
+year1_revenue_at_ramp_eur,48787,[ASM],sum of 12 months of ramp * price
+sanity_check,"year1 ~€49k vs Opera Campi €131k (yr 8) and WAMA ~$3M (mature): ramp does NOT exceed established players — plausible, not flagged optimistic",[ASM],comparison vs competitors.csv revenue rows
+cac_halving_note,CAC applies to 0.5 of sales only,[ASM],the 50% of sales assumed affiliate-driven pay the 18% commission (already deducted) instead of CAC; the paid-acquisition half pays CAC. Hence '- 0.5*CAC' in scenario formulas. This assumption is LOAD-BEARING — see stress rows below.
+stress_full_cac_contribution_pessimistic,-8.76,[ASM],"pre_cac_contribution - 1.0*CAC(50): if affiliate sales do NOT materialize, pessimistic case NEVER pays back"
+stress_full_cac_contribution_base,11.24,[ASM],pre_cac_contribution - 1.0*CAC(30): payback stretches ~2.3x vs blended base
+stress_full_cac_contribution_optimistic,26.24,[ASM],pre_cac_contribution - 1.0*CAC(15)
+ramp_ceiling_note,300 units/mo cap = ~EUR 324k/yr max run-rate,[ASM],this model's ceiling; SOM low end ($0.9M/yr) requires ~3x beyond the modeled plan — see market-sizing.md section 4

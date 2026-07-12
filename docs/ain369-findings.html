@@ -1,0 +1,328 @@
+<title>AIN369 — Full Research Findings & Data</title>
+<style>
+  :root {
+    --paper: #FAF9F4;
+    --ink: #242921;
+    --muted: #6A7160;
+    --accent: #36622E;
+    --hairline: #E5E3D8;
+    --tint: #F1F0E6;
+    --tag-hard: #36622E;
+    --tag-est: #8F7326;
+    --tag-asm: #9C5535;
+    --warn-bg: #F6EFE2;
+  }
+
+  html { background: var(--paper); scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: Charter, Georgia, 'Times New Roman', serif;
+    font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 52rem; margin: 0 auto; padding: 4.5rem 1.5rem 6rem; }
+  .prose { max-width: 46rem; }
+
+  .sans, .eyebrow, h1, h2, h3, th, .tag, .toc, .tablenote, footer {
+    font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .eyebrow { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin: 0 0 1.1rem; }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 1.2rem; text-wrap: balance; }
+  .lede { font-size: 1.1rem; line-height: 1.6; margin: 0; max-width: 42rem; }
+
+  section { margin-top: 4.2rem; }
+  h2 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.4rem; text-wrap: balance; }
+  h3 { font-size: 1.02rem; font-weight: 600; margin: 1.6rem 0 0.4rem; }
+  .section-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); display: block; margin-bottom: 0.9rem; padding-top: 1.6rem; border-top: 1px solid var(--hairline); }
+  p { margin: 0.8rem 0; }
+  p.intro { color: var(--muted); margin-top: 0; }
+
+  /* TOC */
+  .toc { margin-top: 2.2rem; padding: 1.1rem 1.4rem; background: var(--tint); border-radius: 6px; font-size: 0.88rem; }
+  .toc strong { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); display: block; margin-bottom: 0.5rem; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover, .toc a:focus { text-decoration: underline; }
+  .toc ol { margin: 0; padding-left: 1.2rem; columns: 2; column-gap: 2rem; }
+  .toc li { margin: 0.2rem 0; break-inside: avoid; }
+  @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+  /* Verdict */
+  .verdict { margin-top: 2.4rem; border: 2px solid var(--accent); border-radius: 8px; overflow: hidden; }
+  .verdict-head { background: var(--accent); color: var(--paper); font-weight: 600; font-size: 1.15rem; letter-spacing: 0.02em; padding: 0.85rem 1.4rem; font-family: 'Avenir Next', Avenir, Futura, sans-serif; }
+  .verdict-body { padding: 1.2rem 1.4rem 1.35rem; }
+  .verdict-body p { margin: 0.5rem 0 0; }
+  .verdict-body p:first-child { margin-top: 0; }
+
+  /* Tags */
+  .tag { font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; padding: 0.14rem 0.5rem; border-radius: 99px; white-space: nowrap; vertical-align: 0.12em; }
+  .tag.hard { color: var(--tag-hard); border: 1px solid color-mix(in srgb, var(--tag-hard) 40%, transparent); }
+  .tag.est  { color: var(--tag-est);  border: 1px solid color-mix(in srgb, var(--tag-est) 45%, transparent); }
+  .tag.asm  { color: var(--tag-asm);  border: 1px solid color-mix(in srgb, var(--tag-asm) 45%, transparent); }
+
+  /* Callouts */
+  .callout { background: var(--tint); border-radius: 6px; padding: 1.4rem 1.6rem; margin-top: 1.4rem; }
+  .callout ul { margin: 0; padding-left: 1.15rem; }
+  .callout li { margin: 0.55rem 0; }
+  .callout li::marker { color: var(--accent); }
+  .callout.warn { background: var(--warn-bg); border-left: 3px solid var(--tag-asm); border-radius: 4px; }
+  .callout.warn li::marker { color: var(--tag-asm); }
+  .callout h3 { margin: 0 0 0.6rem; font-size: 0.95rem; }
+
+  /* Tables */
+  .tablewrap { overflow-x: auto; margin-top: 1.3rem; border: 1px solid var(--hairline); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); text-align: left; padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--hairline); background: var(--tint); position: sticky; top: 0; }
+  td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--hairline); vertical-align: top; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: none; }
+  .tablewrap.dense table { font-size: 0.82rem; }
+  .tablewrap.dense td, .tablewrap.dense th { padding: 0.5rem 0.7rem; }
+  .tablewrap.dense { max-height: 34rem; overflow-y: auto; }
+  .tablenote { font-size: 0.78rem; color: var(--muted); margin-top: 0.6rem; }
+  td.num { white-space: nowrap; }
+  tr.eu td { background: color-mix(in srgb, var(--accent) 4%, var(--paper)); }
+
+  code { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 0.82em; background: var(--tint); padding: 0.1em 0.4em; border-radius: 4px; }
+
+  .risk { padding: 1.05rem 0; border-bottom: 1px solid var(--hairline); max-width: 46rem; }
+  .risk:last-of-type { border-bottom: none; }
+  .risk h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+  .risk p { margin: 0; font-size: 0.98rem; }
+  .risk p em { color: var(--muted); }
+
+  .closing { margin-top: 4.5rem; padding: 2rem 0 0; border-top: 2px solid var(--ink); max-width: 46rem; }
+  .closing p { font-size: 1.08rem; }
+  footer { margin-top: 3.5rem; font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
+</style>
+
+<div class="wrap">
+
+<header class="prose">
+  <p class="eyebrow">AIN369 · Full research findings &amp; data · 12 July 2026</p>
+  <h1>Should we build AIN369? Everything we found.</h1>
+  <p class="lede">The complete evidence behind the launch decision: live-priced competitor data for 30 brands, five years of search-trend data, EU market sizing with the arithmetic shown, the regulatory calendar, an editable break-even model, and the test that gates the capital. Every number carries a label: <span class="tag hard">Hard data</span> measured directly, <span class="tag est">Estimate</span> published with source, <span class="tag asm">Assumption</span> ours to challenge.</p>
+
+  <nav class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#verdict">The verdict</a></li>
+      <li><a href="#demand">Search demand</a></li>
+      <li><a href="#competitors">Competitors — all 30 brands</a></li>
+      <li><a href="#market">Market size</a></li>
+      <li><a href="#regulatory">Regulatory calendar</a></li>
+      <li><a href="#money">Break-even model</a></li>
+      <li><a href="#risks">Risks</a></li>
+      <li><a href="#test">The validation test</a></li>
+      <li><a href="#caveats">Caveats &amp; data gaps</a></li>
+      <li><a href="#method">Method &amp; sources</a></li>
+    </ol>
+  </nav>
+</header>
+
+<section id="verdict" class="prose">
+  <span class="section-label">01 · Decision</span>
+  <h2>Verdict: conditional go</h2>
+  <div class="verdict">
+    <div class="verdict-head">CONDITIONAL GO</div>
+    <div class="verdict-body">
+      <p><strong>Sign the founder agreement — with a validation gate.</strong> The €10–30k deploys to inventory only after the €800 demand test (section 8) passes its thresholds. A failed test costs €800 and six weeks; a skipped test risks €30,000.</p>
+      <p>The economics work (€41 contribution per €90 sale, 12–16 month base payback), the European positioning slot is genuinely empty, and the 2026–27 EU regulatory window rewards exactly this model. What's unproven is whether Europe's rising <em>awareness</em> of plastic clothing converts into <em>purchases</em> — that's the one thesis the test must confirm before real money moves.</p>
+    </div>
+  </div>
+</section>
+
+<section id="demand">
+  <span class="section-label">02 · Demand evidence</span>
+  <h2 class="prose">Search demand: the wave is real, the shopping isn't yet</h2>
+  <p class="intro prose">Google Trends, 5-year windows, queried 12 July 2026 <span class="tag hard">Hard data (relative)</span>. Absolute volumes were unavailable — both paid keyword tools were quota-exhausted; re-pull scheduled after 31 July.</p>
+
+  <div class="tablewrap"><table>
+    <tr><th>Term</th><th>Where</th><th>5-year trend</th><th>Reading</th></tr>
+    <tr><td>"hemp clothing"</td><td>Worldwide (EN)</td><td class="num"><strong>Rising ~+88%</strong></td><td>The category wave — real and sustained</td></tr>
+    <tr><td>"hemp clothing"</td><td>United Kingdom</td><td class="num">Falling ~−19%</td><td>Strongest EU market, but cooling</td></tr>
+    <tr><td>"hemp clothing"</td><td>Germany</td><td class="num">Flat +2%</td><td>Steady low-level interest, in English</td></tr>
+    <tr><td>"hanf kleidung"</td><td>Germany (DE)</td><td class="num">Falling ~−78%</td><td>Local-language phrasing is dying</td></tr>
+    <tr><td>"vêtements en chanvre"</td><td>France (FR)</td><td class="num">Fallen to ~zero</td><td>Dormant; English rising from zero base</td></tr>
+    <tr><td>"hemp clothing"</td><td>NL · PL · SE · DK · FI · LT</td><td class="num">Below threshold</td><td>Too little search to measure</td></tr>
+    <tr><td>"polyester free clothing" &amp; similar</td><td>Worldwide</td><td class="num">Below threshold</td><td>The anti-polyester angle is <strong>pre-demand</strong></td></tr>
+    <tr><td>"microplastics" (broad proxy)</td><td>US-weighted</td><td class="num">~738k/mo, <strong>+93% YoY</strong> <span class="tag est">Est</span></td><td>Problem awareness is exploding</td></tr>
+    <tr><td>"sustainable clothing brands" (proxy)</td><td>US-weighted</td><td class="num">~16.7k/mo <span class="tag est">Est</span></td><td>Adjacent buying intent exists</td></tr>
+  </table></div>
+  <p class="tablenote">Country ranking (GB &gt; DE &gt; FR) is indicative — Trends' cross-country comparison endpoint malfunctioned, so ranking is inferred from which countries sustain measurable interest. Sources: pytrends 2026-07-12; Glimpse 2025-03; Link-Assistant 2025.</p>
+
+  <p class="prose"><strong>What this means:</strong> people are increasingly aware their clothes are plastic — but in Europe they aren't yet typing purchase-intent searches for the alternative, and where they are, they search in English. Two strategic implications: launch content in <strong>English</strong>, and understand that AIN369 is betting on <em>converting</em> an awareness wave, not harvesting existing demand. That bet is testable for €800.</p>
+</section>
+
+<section id="competitors">
+  <span class="section-label">03 · Competition</span>
+  <h2 class="prose">All 30 brands, priced from their live shops</h2>
+  <p class="intro prose">Prices pulled directly from shop systems on 12 July 2026 <span class="tag hard">Hard data</span>, converted at same-day FX. European brands are tinted green. Revenue figures are published estimates <span class="tag est">Estimate</span>.</p>
+
+  <div class="tablewrap dense"><table>
+    <tr><th>Brand</th><th>Country</th><th>Materials</th><th>Pants €</th><th>Tee €</th><th>Revenue (est.)</th><th>Note</th></tr>
+    <tr class="eu"><td><strong>Colorful Standard</strong></td><td>DK</td><td>Organic cotton (GOTS)</td><td class="num">70</td><td class="num">35</td><td>~$5M/yr</td><td><strong>Owns the price slot</strong> — no anti-plastic stance</td></tr>
+    <tr class="eu"><td><strong>Asket</strong></td><td>SE</td><td>Organic cotton, merino, linen</td><td class="num">160</td><td class="num">50</td><td>$29M online '24</td><td><strong>Owns the education angle</strong> — above our band</td></tr>
+    <tr class="eu"><td><strong>hessnatur</strong></td><td>DE</td><td>Organic cotton, hemp, linen</td><td class="num">109</td><td class="num">50</td><td>—</td><td><strong>Closest watch-list brand</strong> — heritage-led, older audience</td></tr>
+    <tr class="eu"><td><strong>Armedangels</strong></td><td>DE</td><td>Organic cotton, tencel, recycled</td><td class="num">130</td><td class="num">50</td><td>—</td><td>Watch-list — modern basics, uses recycled synthetics</td></tr>
+    <tr class="eu"><td>HempAge</td><td>DE</td><td>Hemp, organic cotton</td><td class="num">167</td><td class="num">48.50</td><td>—</td><td>Hemp specialist, above band</td></tr>
+    <tr class="eu"><td>Thinking Mu</td><td>ES</td><td>Organic cotton, hemp blends</td><td class="num">120–130</td><td class="num">49.90</td><td>€11.5–12M, <strong>+35% YoY</strong></td><td>Fashion-led; growth = demand evidence</td></tr>
+    <tr class="eu"><td>Organic Basics</td><td>DK</td><td>Organic cotton, recycled nylon</td><td class="num">55–80</td><td class="num">36–43</td><td>—</td><td>In price slot; uses recycled nylon</td></tr>
+    <tr class="eu"><td>Knowledge Cotton</td><td>DK</td><td>Organic cotton + recycled synth.</td><td class="num">130</td><td class="num">30–50</td><td>~$4M/yr</td><td>Education-branded, not anti-synthetic</td></tr>
+    <tr class="eu"><td>Nudie Jeans</td><td>SE</td><td>100% organic cotton denim</td><td class="num">n/a*</td><td class="num">70</td><td>~$52.5M '24, +6%</td><td>Denim icon; repair-led</td></tr>
+    <tr class="eu"><td>Living Crafts</td><td>DE</td><td>Organic cotton, linen, wool</td><td class="num">110</td><td class="num">20</td><td>—</td><td>Traditional eco aesthetic</td></tr>
+    <tr class="eu"><td>Thought</td><td>UK</td><td>Organic cotton, hemp, bamboo</td><td class="num">64</td><td class="num">38.55</td><td>—</td><td>⚠︎ <strong>In liquidation</strong> (confirmed, Companies House)</td></tr>
+    <tr class="eu"><td>Bleed Clothing</td><td>DE</td><td>Hemp, organic cotton, vegan</td><td class="num">100–139</td><td class="num">49.90</td><td>—</td><td>⚠︎ Probable liquidation (registry "(liq)", unconfirmed)</td></tr>
+    <tr class="eu"><td>Opera Campi</td><td>IT</td><td>Hemp</td><td class="num">279</td><td class="num">115</td><td>€131k/yr</td><td>Luxury hemp; 8 years in — the sober comparable</td></tr>
+    <tr class="eu"><td>Kombinat Konopny</td><td>PL</td><td>Hemp</td><td class="num">40</td><td class="num">n/a</td><td>—</td><td>Manufacturer + brand; <strong>potential fabric supplier</strong></td></tr>
+    <tr class="eu"><td>MAKUU</td><td>FI</td><td>Hemp (home textiles)</td><td class="num">n/a</td><td class="num">n/a</td><td>€0 in 2024</td><td>Bed linen only, not apparel</td></tr>
+    <tr><td>PACT</td><td>US</td><td>Organic cotton, linen</td><td class="num">51</td><td class="num">21</td><td>$125–160M/yr</td><td>Mass-market organic — the affordable end</td></tr>
+    <tr><td>Patagonia</td><td>US</td><td>Hemp, cotton, recycled poly</td><td class="num">n/a†</td><td class="num">n/a†</td><td>$514–526M ecom</td><td>Giant; hemp is a side line</td></tr>
+    <tr><td>Taylor Stitch</td><td>US</td><td>Hemp, lyocell, org. cotton</td><td class="num">112</td><td class="num">43.76</td><td>~$38k/day</td><td>Proof-led storytelling done well</td></tr>
+    <tr><td>Jungmaven</td><td>US</td><td>Hemp, wool, cotton</td><td class="num">188</td><td class="num">33.25</td><td>~$12k/day</td><td>US hemp lifestyle since 2005</td></tr>
+    <tr><td>Toad&amp;Co</td><td>US</td><td>Hemp, tencel, cotton</td><td class="num">86</td><td class="num">48</td><td>~$25k/day</td><td>Eco outdoor-casual, in band</td></tr>
+    <tr><td>Tentree</td><td>CA</td><td>Hemp, org. cotton, rec. poly</td><td class="num">86</td><td class="num">31.50</td><td>~$6k/day</td><td>Impact-led (tree planting)</td></tr>
+    <tr><td>WAMA</td><td>US</td><td>Hemp, organic cotton</td><td class="num">59.51*</td><td class="num">35</td><td>~$3M/yr online</td><td>Hemp underwear wedge → $3M proves niche depth</td></tr>
+    <tr><td>Rawganique</td><td>US/CA</td><td>Org. cotton, linen, hemp</td><td class="num">87</td><td class="num">42.88</td><td>~$3k/day</td><td>Most explicitly <strong>plastic-free</strong> player anywhere — validates the message</td></tr>
+    <tr><td>Onno</td><td>US</td><td>Hemp, bamboo</td><td class="num">n/a (tees)</td><td class="num">24.50</td><td>~$8M GMV '25</td><td>Hemp tee specialist</td></tr>
+    <tr><td>Eileen Fisher</td><td>US</td><td>Organic cotton, linen</td><td class="num">n/a†</td><td class="num">n/a†</td><td>$200–230M ecom</td><td>Premium minimalist womenswear</td></tr>
+    <tr><td>Royal Apparel</td><td>US</td><td>Hemp, cotton (blanks)</td><td class="num">19.55</td><td class="num">9.28</td><td>$20–30M/yr</td><td>Wholesale blanks — not a DTC rival</td></tr>
+    <tr><td>Reistor</td><td>IN</td><td>Hemp</td><td class="num">92</td><td class="num">86.63</td><td>—</td><td>Hemp womenswear, USD store</td></tr>
+    <tr><td>Sweet Skins</td><td>US</td><td>Hemp</td><td class="num">108</td><td class="num">56.88</td><td>—</td><td>Small hemp brand</td></tr>
+    <tr><td>Solid State</td><td>US</td><td>Ringspun cotton</td><td class="num">n/a (tees)</td><td class="num">23.89</td><td>—</td><td>Weak player</td></tr>
+    <tr><td>Cali Flow</td><td>AU</td><td>Organic cotton</td><td class="num">72.87</td><td class="num">30.36</td><td>—</td><td>Micro-brand already selling a "Plastic-Free" tee</td></tr>
+  </table></div>
+  <p class="tablenote">* Nearest equivalent (WAMA: pajama pants; Nudie: EUR pants pages unavailable, US price not converted per no-guess rule). † Patagonia and Eileen Fisher bot-blocked every fetch attempt on research day. Current traffic data unavailable for all brands (API quotas) — old Feb–Apr traffic figures remain unverified estimates.</p>
+
+  <div class="callout prose">
+    <h3>The slot test — the finding that matters most</h3>
+    <p style="margin:0;">No European brand combines all four of: <strong>entry-premium price (€70–110 pants) + modern basics + education-led voice + explicit anti-plastic stance.</strong> Colorful Standard has the price without the message. Asket has the message above the price. hessnatur and Armedangels are the ones to watch — each is one move away. And the two liquidations (Thought confirmed, Bleed probable) are the category's warning: a mid-price eco position without a sharp edge is where brands go to die.</p>
+  </div>
+</section>
+
+<section id="market">
+  <span class="section-label">04 · Market size</span>
+  <h2 class="prose">TAM → SAM → SOM, with the honest correction</h2>
+
+  <div class="tablewrap"><table>
+    <tr><th>Level</th><th>Definition</th><th>Range</th><th>Basis</th></tr>
+    <tr><td><strong>TAM</strong></td><td>European apparel market</td><td class="num">$386B–$540B/yr <span class="tag est">Est</span></td><td>Statista vs IntelMarketResearch — sources conflict, shown as range</td></tr>
+    <tr><td><strong>SAM</strong></td><td>Natural-fiber apparel, Europe</td><td class="num">$1.85B–$2.41B/yr <span class="tag est">Est</span></td><td>Low = Europe hemp clothing (30% of $6.16B global); high = Europe sustainable-apparel superset</td></tr>
+    <tr><td><strong>SOM</strong></td><td>Year-3 capture at 0.05–0.2%</td><td class="num">$0.9M–$4.8M/yr <span class="tag asm">Asm</span></td><td>Capture-rate assumption — <strong>read the correction below</strong></td></tr>
+  </table></div>
+
+  <div class="callout warn prose">
+    <h3>Correction applied after independent review</h3>
+    <p style="margin:0;">The SOM range is <strong>not</strong> "bracketed by real comparables" — it sits mostly <em>above</em> them. Opera Campi earns ~€131k/yr after eight years — six times <em>less</em> than the SOM floor. Our own break-even model caps at ~€324k/yr run-rate (300 units/month). Hitting even $0.9M by year 3 means a ~3× breakout beyond the modeled plan. <strong>Treat SOM as category headroom if the brand breaks out; anchor founder expectations on the model's €324k ceiling.</strong></p>
+  </div>
+
+  <h3 class="prose">Bottom-up sanity check (organic search only)</h3>
+  <p class="prose">With no absolute keyword volumes available, we ran the arithmetic once on the best published proxy ("sustainable clothing brands", ~16.7k searches/mo <span class="tag est">Est</span>): scaled to an EU basket (×0.5–1.5 <span class="tag asm">Asm</span> — the weakest link, no empirical grounding), ×30% click-through, ×1–2% conversion, ×€85 order value → <strong>€25k–€154k/year reachable through organic search alone</strong>. That's ~0.005% of SAM — plausible for one new brand's organic channel (if it had come out at 5% of SAM, <em>that</em> would signal an inflated assumption). A real bottom-up needs the hard-volume re-pull after 31 July.</p>
+
+  <p class="prose"><strong>Growth context</strong> <span class="tag est">Est</span>: hemp-clothing forecasts conflict by &gt;2× (CAGR 11–33% depending on publisher) but all agree the category grows; Europe holds ~30–41% of it. Germany is Europe's biggest apparel importer (€41.8B) ahead of France (€25.7B) and the Netherlands (€19.2B) per CBI/NL-gov 2022.</p>
+</section>
+
+<section id="regulatory">
+  <span class="section-label">05 · Why now</span>
+  <h2 class="prose">The EU regulatory calendar, 2025–2027</h2>
+  <p class="intro prose">All statuses <span class="tag est">Estimate</span>, checked 12 July 2026. The PFAS row is secondhand — the ECHA source page was unreachable.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Rule</th><th>Status</th><th>Key dates</th><th>Meaning for AIN369</th></tr>
+    <tr><td><strong>ESPR / EU Textile Strategy</strong></td><td>In force, phasing in</td><td class="num">Destruction ban <strong>19 Jul 2026</strong>; textile Digital Product Passport ~Jul 2027</td><td>The biggest tailwind: rewards durable, transparent, small-batch natural fiber; punishes fast fashion. DPP makes our "proof" pillar a legal norm we'd already exceed.</td></tr>
+    <tr><td><strong>Textile EPR</strong> (waste fees)</td><td>In force</td><td class="num">Since Oct 2025</td><td>A cost for everyone including us — but it scales with volume and waste, hurting fast fashion far more.</td></tr>
+    <tr><td><strong>EU-wide PFAS restriction</strong></td><td>Proposal (ECHA opinion due end-2026)</td><td class="num">Earliest 2027+</td><td>Validates "no intentionally added PFAS" — but it's not law yet, so it's a differentiator with a shelf life. We must not market it as banned.</td></tr>
+    <tr><td><strong>France AGEC</strong> microfiber rules</td><td>In force, phasing</td><td class="num">Default worst-case eco-scores from Oct 2026</td><td>Synthetic-heavy competitors get labeled and scored down in France; our near-100% natural products largely escape the trigger.</td></tr>
+  </table></div>
+</section>
+
+<section id="money">
+  <span class="section-label">06 · The money</span>
+  <h2 class="prose">Break-even model — every assumption on the table</h2>
+  <p class="intro prose">Full editable version: <code>docs/research/breakeven-model.csv</code>. Anchor inputs: €90 retail <span class="tag asm">Asm</span>, €16 production cost <span class="tag hard">Hard</span>.</p>
+
+  <h3 class="prose">Where each €90 sale goes</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Line</th><th>€</th><th>Basis</th></tr>
+    <tr><td>Net revenue after 21% VAT</td><td class="num">74.38</td><td>90 ÷ 1.21</td></tr>
+    <tr><td>− Production (COGS)</td><td class="num">16.00</td><td><span class="tag hard">Hard</span> from Rokas — 100% organic hemp pants</td></tr>
+    <tr><td>− Packaging</td><td class="num">1.50</td><td>Mailer, tissue, tag <span class="tag asm">Asm</span></td></tr>
+    <tr><td>− Payment processing</td><td class="num">2.91</td><td>2.9% + €0.30 <span class="tag asm">Asm</span></td></tr>
+    <tr><td>− Shipping subsidy</td><td class="num">2.00</td><td>€6 cost, €4 charged <span class="tag asm">Asm</span></td></tr>
+    <tr><td>− Returns cost</td><td class="num">2.63</td><td>15% return rate, both-way shipping + lost fees <span class="tag asm">Asm</span></td></tr>
+    <tr><td>− Influencer commission (blended)</td><td class="num">8.10</td><td>18% on the 50% of sales assumed affiliate-driven <span class="tag asm">Asm</span></td></tr>
+    <tr><td><strong>= Contribution before ad spend</strong></td><td class="num"><strong>41.24</strong></td><td>Plus €300/mo fixed costs and CAC below</td></tr>
+  </table></div>
+
+  <h3 class="prose">Three scenarios</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Scenario</th><th>CAC</th><th>Contribution/unit</th><th>€3k/mo (salary trigger)</th><th>€10k payback</th><th>€30k payback</th></tr>
+    <tr><td>Pessimistic</td><td class="num">€50</td><td class="num">€16.24</td><td class="num">month 7</td><td class="num">15 mo</td><td class="num">19 mo</td></tr>
+    <tr><td><strong>Base</strong></td><td class="num"><strong>€30</strong></td><td class="num"><strong>€26.24</strong></td><td class="num"><strong>month 7</strong></td><td class="num"><strong>12 mo</strong></td><td class="num"><strong>16 mo</strong></td></tr>
+    <tr><td>Optimistic</td><td class="num">€15</td><td class="num">€33.74</td><td class="num">month 7</td><td class="num">11 mo</td><td class="num">15 mo</td></tr>
+  </table></div>
+  <p class="tablenote">All cells <span class="tag asm">Asm</span>. Growth ramp: 10 units month 1, +25%/month, capped at 300/mo (≈€324k/yr ceiling). ~34 units/month hits the €3k salary trigger. Implied year-1 revenue ~€49k — below Opera Campi's year-8 €131k, so the ramp isn't fantasy, but it's the least-evidenced number here and is held identical across scenarios (flattering to pessimistic timing).</p>
+
+  <div class="callout warn prose">
+    <h3>The one assumption holding up the downside case</h3>
+    <p style="margin:0;">Scenarios charge CAC to only <strong>half</strong> of sales — the affiliate half pays 18% commission instead. If affiliates don't materialize and every sale pays full CAC: pessimistic turns <strong>negative (−€8.76/unit, never pays back)</strong>, base drops to €11.24/unit and payback stretches ~2.3×. Stress rows are in the CSV. The validation test's cost-per-email threshold exists to probe exactly this before the capital moves.</p>
+  </div>
+</section>
+
+<section id="risks" class="prose">
+  <span class="section-label">07 · Eyes open</span>
+  <h2>Top five risks</h2>
+  <div class="risk"><h3>1 · Awareness isn't demand yet</h3><p>Anti-polyester purchase searches barely exist in Europe; we may pay the market-education bill for later entrants. <em>Mitigation: the €800 test before capital; education content doubles as marketing.</em></p></div>
+  <div class="risk"><h3>2 · The category kills weak brands</h3><p>Thought (UK, confirmed) and probably Bleed (DE) went under in adjacent positions. <em>Mitigation: a sharper wedge than they had; tiny inventory bets.</em></p></div>
+  <div class="risk"><h3>3 · Growth and affiliate assumptions are untested</h3><p>Halve the growth rate and payback stretches linearly; lose the affiliate channel and the pessimistic case never pays back. <em>Mitigation: cost-per-email threshold in the test probes acquisition cost directly.</em></p></div>
+  <div class="risk"><h3>4 · Data gaps until 31 July</h3><p>No absolute search volumes or verified competitor traffic until the quota reset re-pull. <em>Mitigation: everything affected is tagged; re-pull scheduled.</em></p></div>
+  <div class="risk"><h3>5 · One-founder content engine</h3><p>The strategy leans on one personal brand's output, and hessnatur or Armedangels could move into the gap. <em>Mitigation: speed, community ownership, and brand mythology they can't copy.</em></p></div>
+</section>
+
+<section id="test" class="prose">
+  <span class="section-label">08 · The condition</span>
+  <h2>The €800 test that gates the capital</h2>
+  <p>Four weeks, in English (the language the demand data says Europe searches in): a landing page with the hemp pants at €90 and a waitlist, 12 founder videos on the microplastics story targeted at UK / Germany / Netherlands / Nordics, then €300 boosting the two best performers. Budget: €120 setup + €300 boost + €380 buffer.</p>
+  <div class="callout">
+    <ul>
+      <li><strong>GO</strong> — ≥5% of visitors join the waitlist <em>and</em> emails cost ≤€3 from paid traffic (implies the €30 CAC the base case needs).</li>
+      <li><strong>ITERATE</strong> (once) — 2–5% conversion: rework message or price, retest two weeks.</li>
+      <li><strong>KILL</strong> — under 2% after 1,000+ visitors, twice. The founder question answers itself for €800 instead of €30,000.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="caveats" class="prose">
+  <span class="section-label">09 · What we couldn't measure</span>
+  <h2>Caveats — read before deciding</h2>
+  <div class="callout warn">
+    <ul>
+      <li><strong>No absolute search volumes.</strong> Semrush and Ahrefs quotas were exhausted on research day. Demand evidence is Google Trends (relative) plus published proxies. Hard volumes re-pulled after <strong>31 July 2026</strong>.</li>
+      <li><strong>Country ranking is indicative</strong> (GB &gt; DE &gt; FR) — the cross-country comparison endpoint malfunctioned; ranking inferred from which countries sustain measurable interest.</li>
+      <li><strong>Non-core keywords were never queried</strong> ("hemp pants", "organic cotton clothing", "PFAS free", Nordic/Baltic local terms) — degraded mode covered core terms only.</li>
+      <li><strong>Competitor traffic is unverified</strong> — the old spreadsheet's Feb–Apr figures remain estimates; two brands (Patagonia, Eileen Fisher) blocked all price fetches.</li>
+      <li><strong>Market sizing leans on correlated publishers</strong> — several top-down figures trace to one market-research family; shown as ranges, never averaged. The PFAS timeline is secondhand (ECHA page unreachable).</li>
+      <li><strong>The growth ramp is the least-evidenced model input</strong> — identical across scenarios, which flatters the pessimistic case's timing.</li>
+      <li><strong>Product-market fit is not proven by any of this.</strong> Desk research shows a market exists and a slot is open. Only the test proves people buy from <em>us</em>.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="method" class="prose">
+  <span class="section-label">10 · How this was made</span>
+  <h2>Method &amp; sources</h2>
+  <p>Five workstreams ran 12 July 2026: search-demand mapping (Google Trends via pytrends after both paid keyword tools hit quota — honestly downgraded and tagged), competitor pricing (live shop-system pulls: Shopify products.json, WooCommerce Store API, product pages, with store currencies verified and same-day FX), market sizing (published reports, conflicts shown as ranges), a computed break-even model (every assumption a labeled CSV row), and the validation-test design. An independent reviewer then recomputed all break-even arithmetic, cross-checked every quoted figure against its source file, and audited caveat coverage — its three material findings (SOM framing, SOM-vs-model ceiling, the CAC-halving disclosure) are corrected in this document.</p>
+  <p><strong>Key sources:</strong> Statista Market Insights; IntelMarketResearch; MarketDataForecast; ResearchAndMarkets (hemp clothing, Europe); CBI/Netherlands-gov EU apparel import data (2022); Glimpse (microplastics trend); Link-Assistant (fashion keywords 2025); environment.ec.europa.eu (textile strategy, direct); Companies House (Thought liquidation); 30 brand shops (prices, direct). <strong>Full data files:</strong> <code>docs/research/</code> — viability report, competitors.csv, breakeven-model.csv, demand-by-country.csv, market-sizing.md, pmf-test-plan.md.</p>
+</section>
+
+<div class="closing">
+  <span class="section-label" style="border-top:none; padding-top:0;">Bottom line</span>
+  <p>The economics work, the slot is empty, the timing is real — and the demand thesis is unproven but cheap to test. Sign with the gate, run the test, let the data move the money. Whatever happens, we'll have earned the answer instead of guessed it.</p>
+</div>
+
+<footer>
+  AIN369 · Full research findings &amp; data · 12 July 2026 · Independently reviewed before publication (arithmetic recomputed, sources cross-checked, three material corrections applied).<br>
+  Companion executive summary: the "AIN369 — Viability Report" artifact. Hard-data refresh due after 31 July 2026 (keyword volumes, competitor traffic).
+</footer>
+
+</div>

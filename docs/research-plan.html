@@ -1,0 +1,279 @@
+<title>AIN369 — Viability Report</title>
+<style>
+  :root {
+    --paper: #FAF9F4;
+    --ink: #242921;
+    --muted: #6A7160;
+    --accent: #36622E;
+    --hairline: #E5E3D8;
+    --tint: #F1F0E6;
+    --tag-hard: #36622E;
+    --tag-est: #8F7326;
+    --tag-asm: #9C5535;
+    --warn-bg: #F6EFE2;
+  }
+
+  html { background: var(--paper); }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Charter, Georgia, 'Times New Roman', serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 4.5rem 1.5rem 6rem; }
+
+  .eyebrow {
+    font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif;
+    font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--accent); margin: 0 0 1.1rem;
+  }
+
+  h1 {
+    font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif;
+    font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 600; line-height: 1.15;
+    letter-spacing: -0.015em; margin: 0 0 1.2rem; text-wrap: balance;
+  }
+
+  .lede { font-size: 1.12rem; line-height: 1.6; margin: 0; max-width: 40rem; }
+
+  section { margin-top: 4rem; }
+
+  h2 {
+    font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif;
+    font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em;
+    margin: 0 0 0.4rem; text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif;
+    font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--muted); display: block;
+    margin-bottom: 0.9rem; padding-top: 1.6rem; border-top: 1px solid var(--hairline);
+  }
+
+  p { margin: 0.8rem 0; }
+  p.intro { color: var(--muted); margin-top: 0; }
+
+  /* Verdict panel */
+  .verdict {
+    margin-top: 2.4rem;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .verdict-head {
+    background: var(--accent);
+    color: var(--paper);
+    font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    padding: 0.85rem 1.4rem;
+  }
+  .verdict-body { padding: 1.2rem 1.4rem 1.35rem; }
+  .verdict-body p { margin: 0.5rem 0 0; }
+  .verdict-body p:first-child { margin-top: 0; }
+
+  /* Numbered findings */
+  .finding { display: flex; gap: 1.1rem; margin-top: 1.6rem; }
+  .fnum {
+    font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif;
+    font-weight: 600; font-size: 0.95rem; color: var(--paper);
+    background: var(--accent); width: 1.7rem; height: 1.7rem; border-radius: 50%;
+    flex: none; display: flex; align-items: center; justify-content: center; margin-top: 0.2rem;
+  }
+  .finding h3 {
+    font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif;
+    font-size: 1.05rem; font-weight: 600; margin: 0 0 0.35rem;
+  }
+  .finding p { margin: 0; }
+
+  /* Tags */
+  .tag {
+    font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif;
+    font-size: 0.62rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.09em; padding: 0.14rem 0.5rem; border-radius: 99px;
+    white-space: nowrap; vertical-align: 0.12em;
+  }
+  .tag.hard { color: var(--tag-hard); border: 1px solid color-mix(in srgb, var(--tag-hard) 40%, transparent); }
+  .tag.est  { color: var(--tag-est);  border: 1px solid color-mix(in srgb, var(--tag-est) 45%, transparent); }
+  .tag.asm  { color: var(--tag-asm);  border: 1px solid color-mix(in srgb, var(--tag-asm) 45%, transparent); }
+
+  /* Callouts */
+  .callout { background: var(--tint); border-radius: 6px; padding: 1.5rem 1.6rem; margin-top: 1.4rem; }
+  .callout ul { margin: 0; padding-left: 1.15rem; }
+  .callout li { margin: 0.55rem 0; }
+  .callout li::marker { color: var(--accent); }
+  .callout.warn { background: var(--warn-bg); border-left: 3px solid var(--tag-asm); border-radius: 4px; }
+  .callout.warn li::marker { color: var(--tag-asm); }
+  .callout h3 {
+    font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif;
+    font-size: 0.95rem; font-weight: 600; margin: 0 0 0.6rem;
+  }
+
+  /* Tables */
+  .tablewrap { overflow-x: auto; margin-top: 1.3rem; border: 1px solid var(--hairline); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th {
+    font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif;
+    font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--muted); text-align: left; padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--hairline); background: var(--tint);
+  }
+  td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--hairline); vertical-align: top; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: none; }
+  .tablenote { font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif; font-size: 0.78rem; color: var(--muted); margin-top: 0.6rem; }
+
+  /* Risk list */
+  .risk { padding: 1.1rem 0; border-bottom: 1px solid var(--hairline); }
+  .risk:last-of-type { border-bottom: none; }
+  .risk h3 { font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif; font-size: 1rem; font-weight: 600; margin: 0 0 0.3rem; }
+  .risk p { margin: 0; font-size: 0.98rem; }
+  .risk p em { color: var(--muted); }
+
+  .closing { margin-top: 4.5rem; padding: 2rem 0 0; border-top: 2px solid var(--ink); }
+  .closing p { font-size: 1.08rem; max-width: 38rem; }
+
+  footer { margin-top: 3.5rem; font-family: 'Avenir Next', Avenir, Futura, 'Helvetica Neue', sans-serif; font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+  @media (max-width: 540px) { .wrap { padding-top: 3rem; } .finding { gap: 0.85rem; } }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">AIN369 · Viability report · 12 July 2026</p>
+    <h1>The verdict: go — on one condition.</h1>
+    <p class="lede">We did the research we promised: real prices from 30 competitor shops, five years of search-trend data, EU market sizing, the regulatory calendar, and a break-even model you can edit yourself. This page is the honest summary — including everything that argues <em>against</em> us.</p>
+  </header>
+
+  <div class="verdict">
+    <div class="verdict-head">CONDITIONAL GO</div>
+    <div class="verdict-body">
+      <p><strong>Sign the founder agreement — but build a validation gate into it.</strong> Run the €800 real-world demand test first. The €10–30k goes into inventory only if the test passes its thresholds. If it fails, we've spent €800 and six weeks to learn what would otherwise have cost €30k.</p>
+      <p>Every number below is labeled: <span class="tag hard">Hard data</span> measured from real tools and shops, <span class="tag est">Estimate</span> published figures with sources, <span class="tag asm">Assumption</span> our own inputs.</p>
+    </div>
+  </div>
+
+  <section>
+    <span class="section-label">The five numbers that decide it</span>
+    <h2>Why this verdict</h2>
+
+    <div class="finding"><span class="fnum">1</span><div>
+      <h3>€41 stays with us from every €90 sale — before ad spend <span class="tag asm">Assumption</span></h3>
+      <p>At €90 retail with our €16 production cost <span class="tag hard">Hard data</span>, after VAT, fees, shipping subsidy, 15% returns and influencer commissions, each kept sale contributes €41.24. That's enough margin to pay affiliates properly — the growth engine the whole plan leans on.</p>
+    </div></div>
+
+    <div class="finding"><span class="fnum">2</span><div>
+      <h3>The money comes back in 12–16 months <span class="tag asm">Assumption</span></h3>
+      <p>Base scenario: €10k pays back in 12 months, €30k in 16. Even the pessimistic case pays back within 19 months. Rokas's €3k/month salary trigger needs ~34 sales a month — reached around month 7 on our growth assumptions.</p>
+    </div></div>
+
+    <div class="finding"><span class="fnum">3</span><div>
+      <h3>Nobody in Europe owns our slot <span class="tag hard">Hard data</span></h3>
+      <p>We priced 30 brands from their live shops. No European player combines all four of: entry-premium price, modern basics, education-led voice, and an explicit anti-plastic stance. Colorful Standard owns the price. Asket owns the education. Nobody owns the combination.</p>
+    </div></div>
+
+    <div class="finding"><span class="fnum">4</span><div>
+      <h3>The demand signal is mixed — this is the honest part <span class="tag hard">Hard data (relative)</span></h3>
+      <p>"Hemp clothing" is up ~88% over five years in English worldwide, and "microplastics" gets ~738k searches a month, growing 93% a year <span class="tag est">Estimate</span>. But inside our target markets the same term is flat-to-falling (UK −19%, Germany +2%), German and French local terms are declining, and nobody searches "polyester free clothing" yet — the angle is ahead of demand. People are waking up to the problem; they are not yet shopping for the solution.</p>
+    </div></div>
+
+    <div class="finding"><span class="fnum">5</span><div>
+      <h3>The prize is real but don't inflate it <span class="tag asm">Assumption</span></h3>
+      <p>Year-3 potential of $0.9M–4.8M exists on paper — but our own growth model tops out around €324k/year, and the most comparable pure-hemp brand (Opera Campi) makes €131k after eight years. Read the big number as breakout headroom, not the forecast. Anchor expectations on the model, not the market.</p>
+    </div></div>
+  </section>
+
+  <section>
+    <span class="section-label">Competition</span>
+    <h2>The four-attribute slot test</h2>
+    <p class="intro">All prices pulled live from brand shops on 12 July 2026 <span class="tag hard">Hard data</span>.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Brand</th><th>Has</th><th>Lacks</th></tr>
+      <tr><td><strong>Colorful Standard</strong> (DK) — tee €35, pants €70</td><td>The price slot, modern basics</td><td>Anti-plastic stance; education is light</td></tr>
+      <tr><td><strong>Asket</strong> (SE) — tee €50, chino €160</td><td>The education &amp; transparency crown</td><td>Our price band; anti-synthetic edge</td></tr>
+      <tr><td><strong>hessnatur</strong> (DE) — chino €109</td><td>Education + natural fiber, band ceiling</td><td>Anti-plastic edge; younger audience</td></tr>
+      <tr><td><strong>Armedangels</strong> (DE) — tee €49.90, jean €129.90</td><td>Modern basics, strong German DTC</td><td>Material purity (uses recycled synthetics)</td></tr>
+      <tr><td><strong>HempAge</strong> (DE) / <strong>Thinking Mu</strong> (ES, +35% YoY)</td><td>Hemp-forward; Thinking Mu is growing fast</td><td>Our price band; basics focus</td></tr>
+    </table></div>
+    <p class="tablenote">Watch-list: hessnatur and Armedangels are closest to moving into the slot. Caution: Thought (UK) is confirmed in liquidation and Bleed (DE) probably is — mid-price European eco-basics punishes brands without a sharp edge. Bonus find: Kombinat Konopny (PL) may be a fabric supplier as much as a competitor.</p>
+  </section>
+
+  <section>
+    <span class="section-label">The money</span>
+    <h2>Break-even, three ways</h2>
+    <p class="intro">Full model in <code style="font-family:'SF Mono',Menlo,monospace;font-size:0.85em;background:var(--tint);padding:0.1em 0.4em;border-radius:4px;">breakeven-model.csv</code> — every assumption is an editable labeled row.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Scenario</th><th>Customer acquisition cost</th><th>Contribution / unit</th><th>€3k/mo hit</th><th>€10k payback</th><th>€30k payback</th></tr>
+      <tr><td>Pessimistic</td><td>€50</td><td>€16.24</td><td>month 7</td><td>15 mo</td><td>19 mo</td></tr>
+      <tr><td><strong>Base</strong></td><td><strong>€30</strong></td><td><strong>€26.24</strong></td><td><strong>month 7</strong></td><td><strong>12 mo</strong></td><td><strong>16 mo</strong></td></tr>
+      <tr><td>Optimistic</td><td>€15</td><td>€33.74</td><td>month 7</td><td>11 mo</td><td>15 mo</td></tr>
+    </table></div>
+    <p class="tablenote">All cells are assumptions <span class="tag asm">Assumption</span>; growth ramp: 10 units in month 1, +25%/month.</p>
+    <div class="callout warn">
+      <h3>The one assumption holding up the downside case</h3>
+      <p style="margin:0;">These scenarios charge acquisition cost to only <strong>half</strong> of sales — the other half is assumed to come through affiliates (who take 18% commission instead). If the affiliate channel doesn't materialize and every sale pays full CAC, the pessimistic case turns <strong>negative (−€8.76 per unit — it never pays back)</strong> and base payback stretches ~2.3×. The demand test below is designed to check exactly this before real money moves.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">Why now</span>
+    <h2>The regulatory calendar works for us</h2>
+    <p>All dates are published estimates <span class="tag est">Estimate</span>, checked 12 July 2026. The EU's textile rules (ESPR) ban destroying unsold clothing from <strong>19 July 2026</strong> and require digital product passports around <strong>2027</strong> — rules that structurally reward durable, small-batch, transparent natural-fiber brands and punish fast fashion. Extended producer responsibility fees (in force since October 2025) scale with volume and waste. The EU-wide PFAS restriction is still a proposal (2027+, not yet law — we must not market it as banned). France already requires microfiber-shedding warnings on synthetic-heavy garments. Net: the 2026–2027 window genuinely favors this launch.</p>
+  </section>
+
+  <section>
+    <span class="section-label">Eyes open</span>
+    <h2>Top five risks</h2>
+    <div class="risk"><h3>1 · Awareness isn't demand yet</h3><p>Anti-polyester purchase searches barely exist in Europe. We might pay the market-education bill for later entrants. <em>Mitigation: the €800 test before capital; education content doubles as our marketing anyway.</em></p></div>
+    <div class="risk"><h3>2 · The category kills weak brands</h3><p>Thought (UK) confirmed in liquidation, Bleed (DE) probably — both adjacent to our position. <em>Mitigation: a sharper wedge than they had, and tiny inventory bets.</em></p></div>
+    <div class="risk"><h3>3 · Our growth and affiliate assumptions are untested</h3><p>Halve the growth rate and payback stretches linearly; lose the affiliate channel and the pessimistic case never pays back. <em>Mitigation: the test's cost-per-email threshold probes acquisition cost directly.</em></p></div>
+    <div class="risk"><h3>4 · Data gaps until July 31</h3><p>Both keyword tools ran out of API quota — absolute search volumes and competitor traffic are unverified until the re-pull. <em>Mitigation: everything affected is tagged and scheduled.</em></p></div>
+    <div class="risk"><h3>5 · One-founder content engine</h3><p>The strategy leans on one personal brand's output, and hessnatur or Armedangels could move into the gap. <em>Mitigation: speed, community, and the brand mythology they can't copy.</em></p></div>
+  </section>
+
+  <section>
+    <span class="section-label">The condition</span>
+    <h2>The €800 test that gates the capital</h2>
+    <p>Four weeks, English-language: a landing page with the hemp pants at €90 plus waitlist, 12 founder videos on the microplastics story targeted at UK/Germany/Netherlands/Nordics, and a €300 boost on the two best performers.</p>
+    <div class="callout">
+      <ul>
+        <li><strong>GO</strong> — ≥5% of visitors join the waitlist AND emails cost ≤€3 from paid traffic (that implies the €30 acquisition cost our base case needs).</li>
+        <li><strong>ITERATE (once)</strong> — 2–5% conversion: rework the message or price, retest two weeks.</li>
+        <li><strong>KILL</strong> — under 2% after 1,000+ visitors, twice. Then the founder-agreement question answers itself: total loss €800, not €30,000.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">What we couldn't measure</span>
+    <h2>Caveats — read before deciding</h2>
+    <div class="callout warn">
+      <ul>
+        <li><strong>No absolute search volumes.</strong> Semrush and Ahrefs quotas were exhausted on research day; demand evidence is Google Trends (relative) plus published proxies. Hard volumes get re-pulled after <strong>31 July 2026</strong>.</li>
+        <li><strong>Country ranking is indicative.</strong> The UK &gt; DE &gt; FR ordering comes from which countries sustain measurable interest, not a normalized index (the comparison endpoint malfunctioned).</li>
+        <li><strong>Competitor traffic is unverified.</strong> Current traffic couldn't be pulled; the old spreadsheet figures remain estimates.</li>
+        <li><strong>Market sizing leans on correlated publishers.</strong> Several top-down figures trace to one market-research family; shown as ranges, never averaged. The PFAS timeline is secondhand (the ECHA source page was unreachable).</li>
+        <li><strong>The growth ramp is the least-evidenced number in the model</strong> — identical across scenarios, flattering to the pessimistic case's timing.</li>
+        <li><strong>Product-market fit is not proven by any of this.</strong> Desk research proves a market exists and a slot is open. Only the test proves people buy from us.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="closing">
+    <span class="section-label" style="border-top:none; padding-top:0;">Bottom line</span>
+    <p>The economics work, the slot is empty, and the timing is real — but the demand thesis is unproven and cheap to test. So: sign with the gate, run the test, let the data move the money. Whatever happens, we'll have earned the answer instead of guessed it.</p>
+  </div>
+
+  <footer>
+    AIN369 · European market viability report · 12 July 2026 · Independently reviewed (arithmetic recomputed, sources cross-checked) before publication.<br>
+    Full detail: <code style="font-family:'SF Mono',Menlo,monospace;font-size:0.9em;">docs/research/</code> — viability report, competitors.csv (30 brands), breakeven-model.csv, demand data, market sizing, test plan.
+  </footer>
+
+</div>
